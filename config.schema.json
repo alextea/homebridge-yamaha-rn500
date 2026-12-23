@@ -1,0 +1,105 @@
+{
+  "pluginAlias": "YamahaRN500",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Controls a Yamaha R-N500 on your local network. The receiver tile is added to the Home app separately from the bridge (see the README).",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Receiver name",
+        "type": "string",
+        "default": "Receiver",
+        "required": true
+      },
+      "host": {
+        "title": "Receiver IP address",
+        "type": "string",
+        "required": true,
+        "placeholder": "192.168.1.50"
+      },
+      "maxVolume": {
+        "title": "Maximum volume (dB)",
+        "type": "number",
+        "default": -10,
+        "minimum": -79.5,
+        "maximum": 16.5,
+        "description": "HomeKit never sets the volume above this. 100% means this level."
+      },
+      "minVolume": {
+        "title": "Minimum volume (dB)",
+        "type": "number",
+        "default": -60,
+        "minimum": -80.5,
+        "maximum": 16.5,
+        "description": "The bottom of the percentage scale."
+      },
+      "volumeStep": {
+        "title": "Volume step (dB)",
+        "type": "number",
+        "default": 1,
+        "minimum": 0.5,
+        "maximum": 5,
+        "description": "Change per press of the iPhone's volume buttons in the Control Centre remote."
+      },
+      "volumeFan": {
+        "title": "Add a volume fan (for Siri)",
+        "type": "boolean",
+        "default": true
+      },
+      "volumeName": {
+        "title": "Volume fan name",
+        "type": "string",
+        "default": "Receiver Volume"
+      },
+      "pollInterval": {
+        "title": "Seconds between status checks",
+        "type": "number",
+        "default": 5,
+        "minimum": 2,
+        "maximum": 300,
+        "description": ""
+      },
+      "inputs": {
+        "title": "Inputs",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "title": "Receiver input",
+              "type": "string",
+              "enum": [
+                "Spotify",
+                "NET RADIO",
+                "SERVER",
+                "AirPlay",
+                "USB",
+                "TUNER",
+                "PHONO",
+                "CD",
+                "OPTICAL1",
+                "OPTICAL2",
+                "COAXIAL1",
+                "COAXIAL2",
+                "LINE1",
+                "LINE2",
+                "LINE3"
+              ],
+              "required": true
+            },
+            "name": {
+              "title": "Name in HomeKit",
+              "type": "string"
+            },
+            "switch": {
+              "title": "Also add a switch (for Siri)",
+              "type": "boolean",
+              "default": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

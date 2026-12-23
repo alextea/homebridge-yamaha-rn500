@@ -1,0 +1,13 @@
+{
+  "name": "homebridge-yamaha-rn500",
+  "displayName": "Yamaha R-N500",
+  "version": "0.1.0",
+  "description": "Homebridge plugin for the Yamaha R-N500 network receiver, using its local XML API.",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/index.js",
+  "engines": { "node": ">=20", "homebridge": "^1.8.0 || ^2.0.0" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "keywords": ["homebridge-plugin", "yamaha", "receiver"]
+}
