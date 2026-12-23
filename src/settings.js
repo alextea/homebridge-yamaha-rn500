@@ -55,7 +55,7 @@ function parseConfig(config, warn = () => {}) {
   return {
     host: String(config.host || '').trim(),
     name: config.name || 'Receiver',
-    volumeName: config.volumeName || 'Receiver Volume',
+    volumeName: config.volumeName || 'Stereo',
     volumeFan: config.volumeFan !== false,
     minVolume,
     maxVolume,

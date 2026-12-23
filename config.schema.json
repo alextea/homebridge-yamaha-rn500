@@ -50,7 +50,8 @@
       "volumeName": {
         "title": "Volume fan name",
         "type": "string",
-        "default": "Receiver Volume"
+        "default": "Stereo",
+        "description": "Avoid the word \"volume\": Siri may not send the command to this fan."
       },
       "pollInterval": {
         "title": "Seconds between status checks",

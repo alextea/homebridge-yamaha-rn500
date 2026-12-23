@@ -4,10 +4,36 @@
   "version": "0.1.0",
   "description": "Homebridge plugin for the Yamaha R-N500 network receiver, using its local XML API.",
   "license": "MIT",
-  "private": true,
   "type": "commonjs",
   "main": "src/index.js",
-  "engines": { "node": ">=20", "homebridge": "^1.8.0 || ^2.0.0" },
-  "scripts": { "test": "node --test test/*.test.js" },
-  "keywords": ["homebridge-plugin", "yamaha", "receiver"]
+  "engines": {
+    "node": ">=20",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homekit",
+    "yamaha",
+    "r-n500",
+    "rn500",
+    "receiver",
+    "siri"
+  ],
+  "author": "Alex Torrance",
+  "homepage": "https://github.com/alextea/homebridge-yamaha-rn500#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alextea/homebridge-yamaha-rn500.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alextea/homebridge-yamaha-rn500/issues"
+  },
+  "files": [
+    "src",
+    "config.schema.json"
+  ]
 }

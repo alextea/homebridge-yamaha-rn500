@@ -1,5 +1,8 @@
 'use strict';
 
+const path = require('node:path');
+
+const { NameStore } = require('./names');
 const { PLUGIN_NAME, PLATFORM_NAME, parseConfig } = require('./settings');
 const { Receiver } = require('./receiver');
 const { version } = require('../package.json');
@@ -19,6 +22,7 @@ class YamahaPlatform {
       return;
     }
     this.receiver = new Receiver({ ...this.config, port: config.port });
+    this.names = new NameStore(path.join(api.user.storagePath(), `${PLUGIN_NAME}.json`), (message) => log.warn(message));
     api.on('didFinishLaunching', () => this.start());
     api.on('shutdown', () => clearInterval(this.timer));
   }
@@ -130,6 +134,18 @@ class YamahaPlatform {
     return accessory;
   }
 
+  /** Show a name in HomeKit and remember it if it is changed there. */
+  bindName(service, key, configName) {
+    const characteristic = service.getCharacteristic(this.api.hap.Characteristic.ConfiguredName);
+    characteristic.updateValue(this.names.get(key, configName));
+    characteristic.onSet((value) => {
+      const name = this.names.set(key, configName, value);
+      if (name !== value) {
+        setTimeout(() => characteristic.updateValue(name), 700);
+      }
+    });
+  }
+
   addInputSwitch({ input, name }) {
     const { Service, Characteristic } = this.api.hap;
     const accessory = this.bridged(`input:${input}`, name);
@@ -168,8 +184,8 @@ class YamahaPlatform {
     this.describe(accessory, 'receiver');
 
     const tv = accessory.addService(Service.Television, name, 'receiver');
-    tv.setCharacteristic(Characteristic.ConfiguredName, name)
-      .setCharacteristic(Characteristic.SleepDiscoveryMode, Characteristic.SleepDiscoveryMode.ALWAYS_DISCOVERABLE);
+    this.bindName(tv, 'receiver', name);
+    tv.setCharacteristic(Characteristic.SleepDiscoveryMode, Characteristic.SleepDiscoveryMode.ALWAYS_DISCOVERABLE);
 
     const active = tv.getCharacteristic(Characteristic.Active);
     this.bindGet(active, (status) => (status.on ? 1 : 0));
@@ -199,10 +215,10 @@ class YamahaPlatform {
     for (const { input, name: inputName, identifier } of inputs) {
       const source = accessory.addService(Service.InputSource, inputName, input);
       source.setCharacteristic(Characteristic.Identifier, identifier)
-        .setCharacteristic(Characteristic.ConfiguredName, inputName)
         .setCharacteristic(Characteristic.IsConfigured, Characteristic.IsConfigured.CONFIGURED)
         .setCharacteristic(Characteristic.InputSourceType, Characteristic.InputSourceType.OTHER)
         .setCharacteristic(Characteristic.CurrentVisibilityState, Characteristic.CurrentVisibilityState.SHOWN);
+      this.bindName(source, `input:${input}`, inputName);
       tv.addLinkedService(source);
     }
 
